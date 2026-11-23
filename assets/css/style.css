@@ -11,11 +11,13 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 24px 12px;
 }
 
 .container {
-  width: 90%;
+  width: 100%;
   max-width: 500px;
   text-align: center;
   background-color: rgba(0, 0, 0, 0.3);
@@ -25,6 +27,10 @@ body {
 
 .buttons {
   margin: 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 
 .buttons a {
@@ -32,28 +38,33 @@ body {
   color: #0072ff;
   text-decoration: none;
   padding: 10px 20px;
-  margin: 0 5px;
+  margin: 0;
   border-radius: 8px;
   font-weight: bold;
   transition: all 0.3s;
 }
 
-.buttons a:hover {
+.buttons a:hover,
+.buttons a[aria-current="true"] {
   background-color: #0072ff;
   color: white;
 }
 
 section {
-  display: none;
   margin-top: 20px;
+  line-height: 1.7;
 }
 
-/* Show section when clicked using CSS target selector */
-section:target {
-  display: block;
+[hidden] {
+  display: none !important;
 }
 
-.content section:first-child {
-  display: block; /* By default English visible */
+.intro { margin-top: 12px; line-height: 1.5; }
+h1 { font-size: clamp(1.65rem, 6vw, 2rem); }
+h2 { margin-bottom: 8px; }
+.source { display: inline-block; color: white; margin-top: 28px; font-size: .9rem; }
+a:focus-visible { outline: 3px solid #ffeb83; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }
 

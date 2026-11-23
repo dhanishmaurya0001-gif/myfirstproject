@@ -1,24 +1,24 @@
-const translations = {
-  en: {
-    title: "Welcome",
-    desc: "This is a multi-language website example."
-  },
-  hi: {
-    title: "स्वागत है",
-    desc: "यह एक बहुभाषी वेबसाइट का उदाहरण है।"
-  },
-  fr: {
-    title: "Bienvenue",
-    desc: "Ceci est un exemple de site multilingue."
+"use strict";
+
+const sections = Array.from(document.querySelectorAll(".content section"));
+const languageLinks = Array.from(document.querySelectorAll(".buttons a"));
+
+function showLanguage() {
+  const requested = window.location.hash.slice(1);
+  const language = sections.some((section) => section.id === requested)
+    ? requested
+    : "english";
+  for (const section of sections) {
+    section.hidden = section.id !== language;
   }
-};
+  for (const link of languageLinks) {
+    if (link.hash === "#" + language) {
+      link.setAttribute("aria-current", "true");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
+}
 
-const select = document.getElementById("language-select");
-const title = document.getElementById("title");
-const desc = document.getElementById("desc");
-
-select.addEventListener("change", () => {
-  const lang = select.value;
-  title.textContent = translations[lang].title;
-  desc.textContent = translations[lang].desc;
-});
+window.addEventListener("hashchange", showLanguage);
+showLanguage();
